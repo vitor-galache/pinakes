@@ -4,7 +4,7 @@
 
 O Pinakes é um catálogo self-hosted dos seus projetos: o que existe, onde roda, se está no ar agora e quando foi o último deploy. Uma página pública com curadoria mostra o seu trabalho para qualquer pessoa, com o status atual ao lado de cada projeto.
 
-> **Status: em fase de design.** Ainda não há nada para instalar. Identidade, fluxos e telas estão sendo desenhados antes da primeira linha de código. Por enquanto o desenvolvimento é individual e pull requests ainda não estão sendo aceitos. Dê watch ou star para acompanhar.
+> **Status: início do desenvolvimento.** Ainda não há nada para instalar. O design system e a base técnica (stack, CI, imagem Docker) estão prontos; as funcionalidades do MVP vêm a seguir. Por enquanto o desenvolvimento é individual e pull requests ainda não estão sendo aceitos. Dê watch ou star para acompanhar.
 
 [Read in English](README.md)
 
@@ -27,18 +27,22 @@ Projetos pessoais acabam espalhados entre uma VPS, um PaaS, um free tier qualque
 - **Self-hosted primeiro.** Seus dados, seu servidor, seu domínio.
 - **O dado é o protagonista.** Nome, URL, status e último deploy aparecem sem clique.
 - **Status honesto.** Diz o que mediu, com números e horários, e nada que não mediu.
-- **Página pública leve.** Rápida, sem JavaScript pesado e sem rastreamento.
+- **Uma página pública que vale compartilhar.** Polida, rápida de carregar, com prévia de link correta e sem rastreamento.
 
 ## Roteiro
 
-1. Design: identidade, design system e fluxos *(em andamento)*
-2. Protótipos: lista de projetos, página pública e detalhe do projeto
-3. MVP: catálogo, health checks, incidentes e página pública
+1. Design: identidade, design system e fluxos *(concluído)*
+2. Base técnica: stack, CI e imagem Docker *(concluído)*
+3. MVP: catálogo, health checks, incidentes e página pública *(próximo)*
 4. Pós-MVP: alertas e integração com o GitHub
 
 ## Stack
 
-A definir.
+- **Back-end:** Go (`net/http` da biblioteca padrão), SQLite (`modernc.org/sqlite`), migrações com goose e queries com sqlc.
+- **Front-end:** React, TypeScript, Vite, TanStack Router e Query, Radix UI e CSS puro sobre os tokens do [`DESIGN.md`](DESIGN.md).
+- **Entrega:** um único binário que serve a API e o app web, empacotado numa imagem Docker multi-arquitetura (`linux/amd64`, `linux/arm64`) em `ghcr.io/vitor-galache/pinakes`, publicada a cada merge na `main`.
+
+Estrutura do repositório, convenções e detalhes do pipeline estão no [`AGENTS.md`](AGENTS.md).
 
 ## O nome
 
