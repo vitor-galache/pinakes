@@ -46,4 +46,4 @@ O *Pinakes* era o catálogo da Biblioteca de Alexandria, compilado por Calímaco
 
 ## Licença
 
-A definir antes da primeira versão.
+O Pinakes é licenciado sob a [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`). Você pode usar, modificar e hospedar livremente. Se rodar uma versão modificada e deixar outras pessoas usarem pela rede, precisa disponibilizar a elas o código modificado sob a mesma licença.

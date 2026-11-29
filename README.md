@@ -46,4 +46,4 @@ The *Pinakes* was the catalog of the Library of Alexandria, compiled by Callimac
 
 ## License
 
-To be defined before the first release.
+Pinakes is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`). You can use, modify and self-host it freely. If you run a modified version and let others use it over a network, you must make your modified source code available to them under the same license.
