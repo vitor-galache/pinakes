@@ -130,3 +130,8 @@ Atualizar uma instalação: `docker compose pull && docker compose up -d`. As mi
 - Tags: `main` e `sha-<7 caracteres>`. `latest` fica reservado para versões semânticas (tags `v*`).
 
 Nenhum workflow guarda segredos de servidor ou faz deploy: quem hospeda atualiza pelo compose.
+
+**Versões alinhadas.** O CI e a imagem usam as mesmas versões de Go e Node. Ao mudar uma delas (inclusive num PR do Dependabot, que só atualiza o `Dockerfile`), atualize os três lugares no mesmo PR:
+
+- Go: imagem `golang` no `Dockerfile` e a linha `toolchain` do `go.mod` (o CI lê dela). A linha `go` é a versão mínima e só sobe quando o código precisar.
+- Node: imagem `node` no `Dockerfile` e `node-version` no `ci.yml`.
