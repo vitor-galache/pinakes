@@ -4,7 +4,7 @@
 
 Pinakes is a self-hosted catalog for your projects: what exists, where it runs, whether it's up right now, and when it was last deployed. A curated public page lets you show your work to anyone, with the current status next to each project.
 
-> **Status: early design.** Nothing to install yet. Identity, flows and screens are being designed before the first line of code. Development is solo for now, so pull requests are not being accepted yet. Feel free to watch or star the repo to follow along.
+> **Status: early development.** Nothing to install yet. The design system and the technical foundation (stack, CI, Docker image) are in place; the MVP features come next. Development is solo for now, so pull requests are not being accepted yet. Feel free to watch or star the repo to follow along.
 
 [Leia em português](README.pt-BR.md)
 
@@ -27,18 +27,22 @@ Side projects end up scattered across a VPS, a PaaS, a free tier somewhere and a
 - **Self-hosted first.** Your data, your server, your domain.
 - **The data is the hero.** Name, URL, status and last deploy are visible without a click.
 - **Honest status.** It says what it measured, with numbers and timestamps, and nothing it didn't.
-- **Light public page.** Fast, works without heavy JavaScript, no tracking.
+- **A public page worth sharing.** Polished, fast to load, with proper link previews and no tracking.
 
 ## Roadmap
 
-1. Design: identity, design system, flows *(in progress)*
-2. Prototypes: project list, public page, project detail
-3. MVP: catalog, health checks, incidents, public page
+1. Design: identity, design system, flows *(done)*
+2. Technical foundation: stack, CI, Docker image *(done)*
+3. MVP: catalog, health checks, incidents, public page *(next)*
 4. Post-MVP: alerts, GitHub integration
 
 ## Stack
 
-To be defined.
+- **Back-end:** Go (standard library `net/http`), SQLite (`modernc.org/sqlite`), migrations with goose, queries with sqlc.
+- **Front-end:** React, TypeScript, Vite, TanStack Router and Query, Radix UI, and plain CSS built on the tokens in [`DESIGN.md`](DESIGN.md).
+- **Delivery:** a single binary that serves both the API and the web app, shipped as a multi-arch Docker image (`linux/amd64`, `linux/arm64`) at `ghcr.io/vitor-galache/pinakes` and published on every merge to `main`.
+
+Repository layout, conventions and pipeline details are in [`AGENTS.md`](AGENTS.md).
 
 ## The name
 
