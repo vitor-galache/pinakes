@@ -1,0 +1,10 @@
+# Only what the Dockerfile copies is needed; keep the build context small.
+.git
+.github
+.claude
+bin
+**/node_modules
+web/dist
+*.md
+.env
+.env.*
