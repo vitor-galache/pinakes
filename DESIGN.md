@@ -296,58 +296,58 @@ Com `prefers-reduced-motion: reduce`, tudo é instantâneo (0 ms). Na prática: 
 
 ## 9. Componentes
 
-O mínimo para montar o painel e a página pública, todos só com os tokens. Classes com prefixo `pk-`, nomes em português, BEM (`bloco__elemento--modificador`). Não há JavaScript de componente.
+O mínimo para montar o painel e a página pública, todos só com os tokens. Classes com prefixo `pk-`, nomes em inglês, BEM (`block__element--modifier`). Não há JavaScript de componente.
 
 | Componente | Classe | Resumo |
 | --- | --- | --- |
-| Botao | `.pk-btn` + `--primario`/`--secundario`/`--ghost`/`--destrutivo` | Primário: um por tela. Destrutivo nunca preenchido |
-| CampoTexto | `.pk-campo` | Rótulo, entrada de 40 px, ajuda ou erro com ícone |
-| BadgeStatus | `.pk-badge` + `--ok`/`--warn`/`--down`/`--none` | Pílula com ponto e rótulo, sempre os dois |
-| TagStack | `.pk-tag` | Mono, neutra, raio sm. Tags nunca levam cor |
-| BarraDisponibilidade | `.pk-disp` | Uma barra por dia, cor do pior status do dia |
-| CardProjeto | `.pk-card` | Nome, URL, status, descrição, tags e três métricas |
-| LinhaTabela | `.pk-tabela` | Linha de 48 px do painel, números à direita em mono |
+| Button | `.pk-btn` + `--primary`/`--secondary`/`--ghost`/`--destructive` | Primário: um por tela. Destrutivo nunca preenchido |
+| TextField | `.pk-field` | Rótulo, entrada de 40 px, ajuda ou erro com ícone |
+| StatusBadge | `.pk-badge` + `--ok`/`--warn`/`--down`/`--none` | Pílula com ponto e rótulo, sempre os dois |
+| StackTag | `.pk-tag` | Mono, neutra, raio sm. Tags nunca levam cor |
+| UptimeBar | `.pk-uptime` | Uma barra por dia, cor do pior status do dia |
+| ProjectCard | `.pk-card` | Nome, URL, status, descrição, tags e três métricas |
+| ProjectTable | `.pk-table` | Linha de 48 px do painel, números à direita em mono |
 
-Utilitários: `.pk-mono` (mono + números tabulares), `.pk-label` (estilo `label` em `--text-muted`), `.pk-icone` (16 × 16).
+Utilitários: `.pk-mono` (mono + números tabulares), `.pk-label` (estilo `label` em `--text-muted`), `.pk-icon` (16 × 16).
 
-### Botao
+### Button
 
 Dispara uma ação; o primário leva o único fundo rosa da tela.
 
 | Variante | Classe | Aparência |
 | --- | --- | --- |
-| Primário | `.pk-btn--primario` | Fundo `--accent`, texto `--on-accent`, hover `--accent-hover`. **Um por tela** |
-| Secundário | `.pk-btn--secundario` | Borda `--border-strong` sobre `--surface`; hover `--surface-sunken` |
+| Primário | `.pk-btn--primary` | Fundo `--accent`, texto `--on-accent`, hover `--accent-hover`. **Um por tela** |
+| Secundário | `.pk-btn--secondary` | Borda `--border-strong` sobre `--surface`; hover `--surface-sunken` |
 | Ghost | `.pk-btn--ghost` | Sem borda nem fundo, texto `--n-700` (Noite: `--text-muted`); hover `--surface-sunken` |
-| Destrutivo | `.pk-btn--destrutivo` | **Nunca preenchido:** texto `--down`, borda `--down-border`, fundo `--surface`; hover `--down-subtle`. Pede confirmação |
+| Destrutivo | `.pk-btn--destructive` | **Nunca preenchido:** texto `--down`, borda `--down-border`, fundo `--surface`; hover `--down-subtle`. Pede confirmação |
 
 - Altura `--control-md` (40), padding horizontal 16 (ghost 12), raio `--radius-md`, texto 14/20 · 500. Ícone de 16 px com 8 px de gap.
 - Estados: padrão, hover, foco (anel) e desabilitado (fundo `--border`, texto `--text-disabled`, `cursor: not-allowed`).
 - Quem consome fornece o rótulo e, no destrutivo, a confirmação.
 
 ```html
-<button type="button" class="pk-btn pk-btn--primario"><svg class="pk-icone" aria-hidden="true">…</svg>Novo projeto</button>
-<button type="button" class="pk-btn pk-btn--secundario">Verificar agora</button>
+<button type="button" class="pk-btn pk-btn--primary"><svg class="pk-icon" aria-hidden="true">…</svg>Novo projeto</button>
+<button type="button" class="pk-btn pk-btn--secondary">Verificar agora</button>
 ```
 
-### CampoTexto
+### TextField
 
 Recebe um valor de texto, com rótulo acima e ajuda ou erro abaixo.
 
 - Rótulo 14/20 · 500 em `--text`; entrada `--control-md` (40), padding horizontal 12, borda `--border-strong`, raio `--radius-md`, fundo `--surface`; ajuda 12/16 em `--text-muted`; 8 px entre as partes.
 - Dados (URL, repositório, token) com `.pk-mono` na entrada.
-- Erro: `.pk-campo--erro` no wrapper e `aria-invalid="true"` na entrada; borda e mensagem em `--down`, com ícone de alerta de 14 px antes do texto.
+- Erro: `.pk-field--error` no wrapper e `aria-invalid="true"` na entrada; borda e mensagem em `--down`, com ícone de alerta de 14 px antes do texto.
 - Ajuda e erro ligados à entrada por `aria-describedby`.
 
 ```html
-<div class="pk-campo">
-  <label class="pk-campo__rotulo" for="url">URL pública</label>
-  <input class="pk-campo__entrada pk-mono" id="url" type="url" aria-describedby="url-ajuda">
-  <div class="pk-campo__ajuda" id="url-ajuda">Endereço que o health check vai chamar.</div>
+<div class="pk-field">
+  <label class="pk-field__label" for="url">URL pública</label>
+  <input class="pk-field__input pk-mono" id="url" type="url" aria-describedby="url-help">
+  <div class="pk-field__help" id="url-help">Endereço que o health check vai chamar.</div>
 </div>
 ```
 
-### BadgeStatus
+### StatusBadge
 
 Mostra o estado de um projeto como pílula com ponto e rótulo; sempre os dois, nunca só a cor.
 
@@ -358,7 +358,7 @@ Mostra o estado de um projeto como pílula com ponto e rótulo; sempre os dois, 
 <span class="pk-badge pk-badge--ok">Operacional</span>
 ```
 
-### TagStack
+### StackTag
 
 Nomeia uma tecnologia do projeto em mono, neutra; tags nunca levam cor.
 
@@ -368,7 +368,7 @@ Nomeia uma tecnologia do projeto em mono, neutra; tags nunca levam cor.
 <div class="pk-tags"><span class="pk-tag">.NET</span><span class="pk-tag">PostgreSQL</span></div>
 ```
 
-### BarraDisponibilidade
+### UptimeBar
 
 Resume os últimos 30 dias de um projeto com uma barra por dia, na cor do pior status do dia.
 
@@ -379,24 +379,24 @@ Resume os últimos 30 dias de um projeto com uma barra por dia, na cor do pior s
 - Na página pública pode ser omitida e mostrar só o último check.
 
 ```html
-<div class="pk-disp">
-  <div class="pk-disp__topo"><span class="pk-label">Últimos 30 dias</span><span class="pk-disp__valor">[DISPONIBILIDADE %]</span></div>
-  <div class="pk-disp__barras" role="img" aria-label="…">
-    <div class="pk-disp__dia"></div>
-    <div class="pk-disp__dia pk-disp__dia--warn"></div>
-    <div class="pk-disp__dia pk-disp__dia--down"></div>
-    <div class="pk-disp__dia pk-disp__dia--none"></div>
+<div class="pk-uptime">
+  <div class="pk-uptime__header"><span class="pk-label">Últimos 30 dias</span><span class="pk-uptime__value">[DISPONIBILIDADE %]</span></div>
+  <div class="pk-uptime__bars" role="img" aria-label="…">
+    <div class="pk-uptime__day"></div>
+    <div class="pk-uptime__day pk-uptime__day--warn"></div>
+    <div class="pk-uptime__day pk-uptime__day--down"></div>
+    <div class="pk-uptime__day pk-uptime__day--none"></div>
   </div>
-  <div class="pk-disp__eixo"><span>30 dias atrás</span><span>hoje</span></div>
+  <div class="pk-uptime__axis"><span>30 dias atrás</span><span>hoje</span></div>
 </div>
 ```
 
-### CardProjeto
+### ProjectCard
 
 Apresenta um projeto na página pública e na grade: nome, URL, status, descrição, stack e três métricas.
 
 - Padding 24, borda `--border`, raio `--radius-lg`, fundo `--surface`, 16 px entre blocos; **sem sombra**.
-- Topo: nome em `text-lg` (20/28 · 600) e URL em mono 12 na cor `--accent` (hover `--accent-hover`) com "↗"; BadgeStatus à direita.
+- Topo: nome em `text-lg` (20/28 · 600) e URL em mono 12 na cor `--accent` (hover `--accent-hover`) com "↗"; StatusBadge à direita.
 - Descrição 14/20 em `--n-700` (Noite: `--text-muted`).
 - Métricas em grade de 3 colunas, separadas por borda `--border` no topo: rótulo 12 em `--text-muted`, valor em mono 14 tabular. Padrão: Latência · Último deploy · Hospedagem.
 - Grade: 1 por linha em sm, 2 em md, 3 em lg.
@@ -404,34 +404,34 @@ Apresenta um projeto na página pública e na grade: nome, URL, status, descriç
 
 ```html
 <article class="pk-card">
-  <div class="pk-card__topo">
-    <div class="pk-card__titulo"><h3 class="pk-card__nome">cupnote</h3><a class="pk-card__url" href="…">[url] ↗</a></div>
+  <div class="pk-card__header">
+    <div class="pk-card__title"><h3 class="pk-card__name">cupnote</h3><a class="pk-card__url" href="…">[url] ↗</a></div>
     <span class="pk-badge pk-badge--ok">Operacional</span>
   </div>
   <p class="pk-card__desc">PWA para registrar extrações de café.</p>
   <div class="pk-tags"><span class="pk-tag">PWA</span></div>
-  <dl class="pk-card__metricas">
-    <div class="pk-card__metrica"><dt>Latência</dt><dd>[000] ms</dd></div>
-    <div class="pk-card__metrica"><dt>Último deploy</dt><dd>[data]</dd></div>
-    <div class="pk-card__metrica"><dt>Hospedagem</dt><dd>[VPS]</dd></div>
+  <dl class="pk-card__metrics">
+    <div class="pk-card__metric"><dt>Latência</dt><dd>[000] ms</dd></div>
+    <div class="pk-card__metric"><dt>Último deploy</dt><dd>[data]</dd></div>
+    <div class="pk-card__metric"><dt>Hospedagem</dt><dd>[VPS]</dd></div>
   </dl>
 </article>
 ```
 
-### LinhaTabela
+### ProjectTable
 
 Lista os projetos no painel, uma linha por projeto, com números alinhados à direita em mono.
 
 - Contêiner: borda `--border`, raio `--radius-lg`, fundo `--surface`.
-- Colunas: projeto (nome 14 · 500 + URL mono 12 em `--text-muted`, com reticências), status (BadgeStatus), latência (mono 13, à direita, tabular), último check (mono 13, `--text-muted`), ação de 32 px (`--control-sm`, botão com `aria-label`).
-- Cabeçalho de 36 px em `--surface-sunken`, estilo `label`. Linhas de 48 px (`--control-lg`), ou 40 com `.pk-tabela--compacta`; borda `--border` entre linhas; padding horizontal 16, 16 px entre colunas.
+- Colunas: projeto (nome 14 · 500 + URL mono 12 em `--text-muted`, com reticências), status (StatusBadge), latência (mono 13, à direita, tabular), último check (mono 13, `--text-muted`), ação de 32 px (`--control-sm`, botão com `aria-label`).
+- Cabeçalho de 36 px em `--surface-sunken`, estilo `label`. Linhas de 48 px (`--control-lg`), ou 40 com `.pk-table--compact`; borda `--border` entre linhas; padding horizontal 16, 16 px entre colunas.
 - Linha selecionada (`aria-selected="true"`) usa `--accent-subtle`; **nada de zebra**.
 - No painel a tabela também tem a coluna VISIBILIDADE (Público/Privado): projetos novos entram como privados.
 
 ```html
-<div class="pk-tabela" role="table" aria-label="Projetos">
-  <div class="pk-tabela__cab" role="row">…Projeto · Status · Latência · Último check…</div>
-  <div class="pk-tabela__linha" role="row" aria-selected="true">…</div>
+<div class="pk-table" role="table" aria-label="Projetos">
+  <div class="pk-table__head" role="row">…Projeto · Status · Latência · Último check…</div>
+  <div class="pk-table__row" role="row" aria-selected="true">…</div>
 </div>
 ```
 
@@ -439,7 +439,7 @@ Lista os projetos no painel, uma linha por projeto, com números alinhados à di
 
 ## 10. Tokens em CSS
 
-Implementação de referência. O tema Dia é o padrão; a Noite entra com `data-theme="noite"` no `<html>`.
+Implementação de referência. O tema Dia é o padrão; a Noite entra com `data-theme="dark"` no `<html>`.
 
 ```css
 :root {
@@ -503,7 +503,7 @@ Implementação de referência. O tema Dia é o padrão; a Noite entra com `data
   --ease: cubic-bezier(.2, 0, 0, 1);
 }
 
-[data-theme="noite"] {
+[data-theme="dark"] {
   --bg: #110f15;
   --surface: #1a1720;
   --surface-sunken: #0b0a0e;
