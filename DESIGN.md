@@ -29,7 +29,7 @@ Um catálogo vivo de tudo que você publicou.
 Antes de abrir um PR com UI, confira:
 
 - [ ] Só tokens. Nenhuma cor, espaço, raio ou duração literal no CSS dos componentes.
-- [ ] Só tokens semânticos (`--bg`, `--text`, `--accent`…) na interface; a escala (`--rosa-*`, `--n-*`) fica para casos documentados aqui.
+- [ ] Só tokens semânticos (`--bg`, `--text`, `--accent`…) na interface; a escala (`--pink-*`, `--n-*`) fica para casos documentados aqui.
 - [ ] No máximo **um** botão primário (fundo rosa) por tela.
 - [ ] Status com ponto/ícone **e** rótulo. Rosa nunca usado para status.
 - [ ] Todo espaçamento vem da escala `--space-*`; toda entrelinha é múltiplo de 4.
@@ -55,9 +55,9 @@ A placa do pinax com um meio sol pousado na base:
 
 | Arquivo | Fundo | Placa | Sol |
 | --- | --- | --- | --- |
-| `simbolo-dia.svg` | Claro (`--bg`, `--surface`) | `--n-900` #1A1720 | `--rosa-500` #E94B6E |
-| `simbolo-noite.svg` | Escuro (`--bg` da Noite) | `--n-50` #F4F2F6 | `--rosa-600` #C9335A |
-| `simbolo-rosa.svg` | Rosa (`--rosa-600`) | branco | `--rosa-600` (o sol se funde ao fundo) |
+| `logo-light.svg` | Claro (`--bg`, `--surface`) | `--n-900` #1A1720 | `--pink-500` #E94B6E |
+| `logo-dark.svg` | Escuro (`--bg` da Noite) | `--n-50` #F4F2F6 | `--pink-600` #C9335A |
+| `logo-pink.svg` | Rosa (`--pink-600`) | branco | `--pink-600` (o sol se funde ao fundo) |
 
 Os SVGs estão no grupo **Logos** do design system. Use os arquivos; não redesenhe.
 
@@ -83,14 +83,14 @@ Os SVGs estão no grupo **Logos** do design system. Use os arquivos; não redese
 
 ## 4. Cor
 
-Uma cor de marca, o **rosa poente** (`--rosa-50` … `--rosa-900`), sobre **neutros levemente frios**, puxados para o violeta da noite (`--n-0` … `--n-950`). Dois temas com os mesmos tokens: **Dia** (claro, padrão) e **Noite** (escuro).
+Uma cor de marca, o **rosa poente** (`--pink-50` … `--pink-900`), sobre **neutros levemente frios**, puxados para o violeta da noite (`--n-0` … `--n-950`). Dois temas com os mesmos tokens: **Dia** (claro, padrão) e **Noite** (escuro).
 
 ### Regras
 
 - **Na interface, use sempre os tokens semânticos**, não a escala.
 - **Um rosa por tela em destaque.** Só a ação principal leva fundo rosa. As demais ações são neutras.
-- **`--rosa-500` é só da marca.** Sol do símbolo e gráficos. Não passa 4,5:1 com branco (3,7:1), então nunca vira fundo de texto.
-- **Texto sobre rosa:** Dia, branco sobre rosa-600 (5,1:1); Noite, tinta sobre rosa-400 (6,7:1). É o `--on-accent`.
+- **`--pink-500` é só da marca.** Sol do símbolo e gráficos. Não passa 4,5:1 com branco (3,7:1), então nunca vira fundo de texto.
+- **Texto sobre rosa:** Dia, branco sobre pink-600 (5,1:1); Noite, tinta sobre pink-400 (6,7:1). É o `--on-accent`.
 - **Rosa não é status.** Fora do ar usa o vermelho-laranja de falha (`--down`), com ícone, para não confundir com a marca.
 - **Sem degradês de fundo.** Cor chapada. O pôr do sol está no símbolo, não em lavagens de cor.
 - **Contraste mínimo:** 4,5:1 para texto, 3:1 para bordas de controles e ícones.
@@ -132,16 +132,16 @@ Uma cor de marca, o **rosa poente** (`--rosa-50` … `--rosa-900`), sobre **neut
 
 | Token | Valor | Papel |
 | --- | --- | --- |
-| `--rosa-50` | `#fff1f3` | `--accent-subtle` no Dia |
-| `--rosa-100` | `#ffe0e6` | |
-| `--rosa-200` | `#ffc2ce` | |
-| `--rosa-300` | `#ff96aa` | `--accent-hover` na Noite |
-| `--rosa-400` | `#f86a88` | `--accent` e `--focus` na Noite |
-| `--rosa-500` | `#e94b6e` | **Rosa da marca**: sol do símbolo e gráficos. Nunca fundo de texto |
-| `--rosa-600` | `#c9335a` | `--accent` no Dia; fundo rosa da assinatura |
-| `--rosa-700` | `#a3264a` | `--accent-hover` no Dia |
-| `--rosa-800` | `#7a1d3a` | |
-| `--rosa-900` | `#4f1427` | |
+| `--pink-50` | `#fff1f3` | `--accent-subtle` no Dia |
+| `--pink-100` | `#ffe0e6` | |
+| `--pink-200` | `#ffc2ce` | |
+| `--pink-300` | `#ff96aa` | `--accent-hover` na Noite |
+| `--pink-400` | `#f86a88` | `--accent` e `--focus` na Noite |
+| `--pink-500` | `#e94b6e` | **Rosa da marca**: sol do símbolo e gráficos. Nunca fundo de texto |
+| `--pink-600` | `#c9335a` | `--accent` no Dia; fundo rosa da assinatura |
+| `--pink-700` | `#a3264a` | `--accent-hover` no Dia |
+| `--pink-800` | `#7a1d3a` | |
+| `--pink-900` | `#4f1427` | |
 
 ### Escala neutra — frio, puxado para o violeta
 
@@ -443,18 +443,18 @@ Implementação de referência. O tema Dia é o padrão; a Noite entra com `data
 
 ```css
 :root {
-  /* Escala — rosa poente */
-  --rosa-50: #fff1f3;  --rosa-100: #ffe0e6; --rosa-200: #ffc2ce; --rosa-300: #ff96aa;
-  --rosa-400: #f86a88; --rosa-500: #e94b6e; --rosa-600: #c9335a; --rosa-700: #a3264a;
-  --rosa-800: #7a1d3a; --rosa-900: #4f1427;
+  /* Scale — sunset pink */
+  --pink-50: #fff1f3;  --pink-100: #ffe0e6; --pink-200: #ffc2ce; --pink-300: #ff96aa;
+  --pink-400: #f86a88; --pink-500: #e94b6e; --pink-600: #c9335a; --pink-700: #a3264a;
+  --pink-800: #7a1d3a; --pink-900: #4f1427;
 
-  /* Escala — neutros frios */
+  /* Scale — cool neutrals */
   --n-0: #ffffff;   --n-25: #faf9fb;  --n-50: #f4f2f6;  --n-100: #e9e6ee;
   --n-200: #d6d2de; --n-300: #bdb7c7; --n-400: #a39daf; --n-500: #857e92;
   --n-600: #6b6478; --n-700: #514b5c; --n-800: #3a3543; --n-850: #26222d;
   --n-900: #1a1720; --n-950: #110f15;
 
-  /* Semânticos — Dia */
+  /* Semantic — light theme */
   --bg: #faf9fb;
   --surface: #ffffff;
   --surface-sunken: #f4f2f6;
@@ -477,28 +477,28 @@ Implementação de referência. O tema Dia é o padrão; a Noite entra com `data
   --shadow-color: rgba(17, 15, 21, 0.08);
   --shadow-1: 0 4px 16px rgba(17, 15, 21, 0.08), 0 1px 2px rgba(17, 15, 21, 0.06);
 
-  /* Tipografia */
+  /* Typography */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Espaço */
+  /* Spacing */
   --space-0: 0;    --space-px: 2px; --space-1: 4px;  --space-2: 8px;
   --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
   --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
 
-  /* Forma */
+  /* Shape */
   --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-full: 999px;
   --border-width: 1px; --focus-width: 2px; --focus-offset: 2px;
 
-  /* Controles */
+  /* Controls */
   --control-sm: 32px; --control-md: 40px; --control-lg: 48px; --touch-min: 44px;
 
   /* Layout */
   --container-public: 1120px; --container-panel: 1440px; --sidebar-width: 240px;
   --grid-columns: 12; --grid-gutter: 24px;
-  /* Breakpoints (use os valores literais em @media): sm 640px · md 960px · lg 1280px */
+  /* Breakpoints (use the literal values in @media): sm 640px · md 960px · lg 1280px */
 
-  /* Movimento */
+  /* Motion */
   --dur-fast: 120ms; --dur-base: 200ms;
   --ease: cubic-bezier(.2, 0, 0, 1);
 }
@@ -520,7 +520,7 @@ Implementação de referência. O tema Dia é o padrão; a Noite entra com `data
 
   --ok: #4cc38a;   --ok-subtle: #12261d;
   --warn: #e5a53a; --warn-subtle: #2a1f0e;
-  --down: #f2735a; --down-subtle: #2c1511; /* --down-border herda o valor do Dia */
+  --down: #f2735a; --down-subtle: #2c1511; /* --down-border inherits the light theme value */
   --none: #a39daf; --none-subtle: #1a1720;
 
   --shadow-color: rgba(0, 0, 0, 0.4);
