@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Web: build the React app into web/dist. Runs on the build machine; the output is platform independent.
-FROM --platform=$BUILDPLATFORM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS web
+FROM --platform=$BUILDPLATFORM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
 WORKDIR /src/web
 RUN npm install --global pnpm@12.18.0
 COPY web/package.json web/pnpm-lock.yaml ./
@@ -10,7 +10,7 @@ COPY web/ ./
 RUN pnpm build
 
 # Go: cross-compile a static binary for the target platform, without emulation.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS go
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS go
 WORKDIR /src
 COPY go.mod go.sum* ./
 RUN go mod download
